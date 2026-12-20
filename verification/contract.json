@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 音频时间定位与帧/字节偏移换算器，校验目标毫秒不超总时长并保证返回偏移严格按帧字节对齐。",
+  "domain": "目标时刻(-10..2000ms)、采样率与总时长共 24 组定位验证。",
+  "mutant": [
+    "    if req.target_ms < 0 || req.target_ms > req.duration_ms {",
+    "    if req.target_ms < 0 || req.target_ms > req.duration_ms + 500 {"
+  ]
+}
