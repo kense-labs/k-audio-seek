@@ -1,6 +1,6 @@
 # k-audio-seek
 
-K1559 · 音频时间定位 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1559 · 音频时间定位 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 音频时间定位与帧/字节偏移换算器，校验目标毫秒不超总时长并保证返回偏移严格按帧字节对齐。
 
@@ -11,7 +11,7 @@ K1559 · 音频时间定位 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import audio_seek;`：
 
 ```sh
-k add kense-labs/k-audio-seek --version "^0.1.0"
+k add kense-labs/k-audio-seek --version "^0.1.1"
 k lock
 k audit
 ```
