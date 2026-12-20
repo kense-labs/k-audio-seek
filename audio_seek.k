@@ -1,7 +1,7 @@
 namespace audio_seek;
 
 import std;
-import .internal.core;
+import .internal.audio_seek_core;
 
 struct SeekSpec {
     target_ms:   i64 = 500,
@@ -31,6 +31,6 @@ fn seek_time(req: SeekSpec&) -> SeekPosition {
     if req.target_ms < 0 || req.target_ms > req.duration_ms {
         return SeekPosition { ok: false, rc: 2, .. };
     }
-    let f = core::ms_to_frame(req.target_ms, req.sample_rate);
+    let f = audio_seek_core::ms_to_frame(req.target_ms, req.sample_rate);
     return SeekPosition { ok: true, rc: 0, frame_index: f, byte_offset: f * req.frame_bytes };
 }

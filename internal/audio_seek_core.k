@@ -1,4 +1,4 @@
-namespace core;
+namespace audio_seek_core;
 
 import std;
 
