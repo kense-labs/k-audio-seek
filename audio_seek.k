@@ -17,14 +17,14 @@ struct SeekPosition {
     byte_offset: i64  = 0,
 }
 
-fn seek_diagnostic(rc: i64) -> const u8[:] {
+inline fn seek_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_audio_stream_spec"; }
     if rc == 2 { return "seek_target_out_of_duration"; }
     return "unknown_error";
 }
 
-fn seek_time(req: SeekSpec&) -> SeekPosition {
+inline fn seek_time(req: SeekSpec&) -> SeekPosition {
     if req.duration_ms < 0 || req.sample_rate <= 0 || req.frame_bytes <= 0 {
         return SeekPosition { ok: false, rc: 1, .. };
     }
